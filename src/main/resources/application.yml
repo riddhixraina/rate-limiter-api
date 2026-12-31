@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: rate-limiter-api
+
+ratelimiter:
+  algorithm: TOKEN_BUCKET   # or FIXED_WINDOW, SLIDING_WINDOW_LOG
+  window: 60s
+  default-tenant-limit: 1000
+  default-user-limit: 10
+  tenant-limits:
+    acme: 5000
+  path-limits:
+    "[/login]": 5
